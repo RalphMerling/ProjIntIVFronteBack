@@ -1,0 +1,9 @@
+com/turismo/TurismoApplication.class
+com/turismo/controller/GuiaController.class
+com/turismo/service/GuiaService.class
+com/turismo/service/UsuarioService.class
+com/turismo/controller/UsuarioController.class
+com/turismo/model/Guia.class
+com/turismo/repository/GuiaRepository.class
+com/turismo/repository/UsuarioRepository.class
+com/turismo/model/Usuario.class
