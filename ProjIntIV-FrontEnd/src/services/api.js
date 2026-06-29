@@ -1,4 +1,25 @@
-const BASE_URL = 'http://localhost:8080';
+import Constants from 'expo-constants';
+import { Platform } from 'react-native';
+
+function getBaseUrl() {
+  if (Platform.OS === 'web') {
+    return 'http://localhost:8080';
+  }
+
+  if (Platform.OS === 'android') {
+    return 'http://10.0.2.2:8080';
+  }
+
+  const hostUri =
+    Constants.expoConfig?.hostUri ||
+    Constants.manifest2?.extra?.expoClient?.hostUri ||
+    Constants.manifest?.debuggerHost;
+
+  const host = hostUri?.split(':')[0];
+  return host ? `http://${host}:8080` : 'http://localhost:8080';
+}
+
+const BASE_URL = getBaseUrl();
 const TIMEOUT_MS = 8000;
 
 async function request(method, path, body) {
